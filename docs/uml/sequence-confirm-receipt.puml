@@ -1,0 +1,20 @@
+@startuml
+actor Pembeli
+participant View as "Halaman Pesanan Saya"
+participant Route as "Web Route"
+participant Controller as "OrderController"
+participant Model as "Order/Wallet"
+database DB
+
+Pembeli -> View : Pilih Pesanan (Dikirim), Klik Pesanan Diterima
+View -> Route : POST /order/{id}/confirm
+Route -> Controller : confirmReceipt()
+Controller -> Model : updateStatus(Selesai)
+Model -> DB : Update Order
+DB --> Model : Success
+Controller -> Model : moveBalanceToSeller()
+Model -> DB : Update Wallet
+DB --> Model : Success
+Controller --> View : Redirect back dengan Minta Ulasan
+View --> Pembeli : Tampilkan Notifikasi & Form Ulasan
+@enduml

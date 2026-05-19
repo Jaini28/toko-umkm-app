@@ -1,0 +1,15 @@
+@startuml
+|Admin|
+start
+:Buka Menu "Monitor Transaksi";
+:Gunakan Filter/Pencarian (Toko, Pembeli, Status);
+|Sistem|
+:Ambil Data Seluruh Transaksi;
+:Tampilkan Daftar Transaksi;
+|Admin|
+:Pilih Transaksi Spesifik;
+|Sistem|
+:Tampilkan Detail Transaksi lengkap;
+|Admin|
+stop
+@enduml

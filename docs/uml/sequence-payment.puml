@@ -1,0 +1,33 @@
+@startuml
+actor Pembeli
+participant View as "Halaman Pembayaran"
+participant Route as "Web/API Route"
+participant Controller as "PaymentController"
+participant Gateway as "Payment Gateway"
+participant Model as "Order/Payment"
+database DB
+
+Pembeli -> View : Pilih Metode Pembayaran, Klik Bayar
+View -> Route : POST /payment/process
+Route -> Controller : processPayment()
+Controller -> Gateway : Kirim Request API (Data Order & Total)
+Gateway --> Controller : Kembalikan URL/Token Pembayaran
+Controller --> View : Tampilkan Instruksi/Redirect ke Gateway
+Pembeli -> Gateway : Lakukan Pembayaran Sesuai Instruksi
+Gateway -> Gateway : Verifikasi Pembayaran
+
+alt Pembayaran Berhasil
+    Gateway -> Route : POST /webhook/payment (Sukses)
+    Route -> Controller : handleWebhook()
+    Controller -> Model : updateStatus(Dibayar)
+    Model -> DB : Update Order & Payment Log
+    DB --> Model : Success
+    Controller -> Controller : Kirim Notifikasi (Pembeli & Penjual)
+else Pembayaran Gagal/Expired
+    Gateway -> Route : POST /webhook/payment (Gagal/Expired)
+    Route -> Controller : handleWebhook()
+    Controller -> Model : updateStatus(Dibatalkan)
+    Model -> DB : Update Order
+    DB --> Model : Success
+end
+@enduml

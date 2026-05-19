@@ -1,0 +1,28 @@
+@startuml
+actor Admin
+participant View as "Halaman Monitor Transaksi"
+participant Route as "Web Route"
+participant Controller as "TransactionMonitorController"
+participant Model as "Order"
+database DB
+
+Admin -> View : Buka Menu Monitor Transaksi, Filter
+View -> Route : GET /admin/transactions
+Route -> Controller : index(request)
+Controller -> Model : getAllTransactions(filter)
+Model -> DB : Query
+DB --> Model : Data Transaksi
+Model --> Controller : Data Transaksi
+Controller --> View : Render Daftar Transaksi
+View --> Admin : Tampilkan Daftar Transaksi
+
+Admin -> View : Pilih Transaksi Spesifik
+View -> Route : GET /admin/transactions/{id}
+Route -> Controller : show(id)
+Controller -> Model : getTransactionDetails()
+Model -> DB : Query Detail & Relasi
+DB --> Model : Data Detail
+Model --> Controller : Data Detail
+Controller --> View : Render Detail Transaksi
+View --> Admin : Tampilkan Detail Transaksi Lengkap
+@enduml

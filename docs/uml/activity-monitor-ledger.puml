@@ -1,0 +1,13 @@
+@startuml
+|Penjual|
+start
+:Buka Menu "Buku Besar Stok (Ledger)";
+:Pilih Produk & Rentang Waktu (Opsional);
+|Sistem|
+:Ambil Data Transaksi Stok (Masuk/Keluar/Penyesuaian);
+:Tampilkan Tabel Mutasi Stok;
+:Tampilkan Saldo Stok Terkini;
+|Penjual|
+:Melihat Rincian Pergerakan Stok;
+stop
+@enduml

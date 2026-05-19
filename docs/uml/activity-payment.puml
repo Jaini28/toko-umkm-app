@@ -1,0 +1,29 @@
+@startuml
+|Pembeli|
+start
+:Pilih Metode Pembayaran;
+:Klik "Bayar Sekarang";
+|Sistem|
+:Kirim Request ke Payment Gateway;
+|Payment Gateway|
+:Proses Transaksi;
+:Kembalikan URL/Instruksi Pembayaran;
+|Sistem|
+:Tampilkan Instruksi Pembayaran;
+|Pembeli|
+:Lakukan Pembayaran Sesuai Instruksi;
+|Payment Gateway|
+:Verifikasi Pembayaran;
+if (Pembayaran Berhasil?) then (Ya)
+  :Kirim Webhook Sukses ke Sistem;
+  |Sistem|
+  :Update Status Pesanan (Dibayar);
+  :Kirim Notifikasi ke Pembeli & Penjual;
+else (Tidak/Expired)
+  |Payment Gateway|
+  :Kirim Webhook Gagal/Expired;
+  |Sistem|
+  :Update Status Pesanan (Dibatalkan);
+endif
+stop
+@enduml

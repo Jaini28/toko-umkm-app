@@ -1,0 +1,22 @@
+@startuml
+|Pembeli|
+start
+:Buka Halaman Pencarian;
+:Masukkan Kata Kunci Produk;
+:Pilih Filter/Kategori (Opsional);
+:Klik Tombol Cari;
+|Sistem|
+:Query Produk berdasarkan Kriteria;
+if (Produk Ditemukan?) then (Ya)
+  :Tampilkan Daftar Produk;
+  |Pembeli|
+  :Pilih & Klik Produk;
+  |Sistem|
+  :Tampilkan Detail Produk;
+else (Tidak)
+  |Sistem|
+  :Tampilkan Pesan "Produk tidak ditemukan";
+endif
+|Pembeli|
+stop
+@enduml

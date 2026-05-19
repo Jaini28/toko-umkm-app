@@ -1,0 +1,38 @@
+@startuml
+actor Penjual
+participant View as "Halaman Toko"
+participant Route as "Web Route"
+participant Controller as "StoreController"
+participant Model as "Store/User"
+database DB
+
+Penjual -> View : Buka Halaman Pendaftaran Toko
+View -> Route : GET /store/register
+Route -> Controller : create()
+Controller --> View : Render Form Pendaftaran
+
+Penjual -> View : Isi Form Data Toko, Submit
+View -> Route : POST /store/register
+Route -> Controller : store(request)
+Controller -> Controller : Validasi Data
+alt Data Valid?
+    Controller -> Model : createStore()
+    Model -> DB : Insert Store
+    DB --> Model : Success
+    Controller -> Model : updateRole(Penjual)
+    Model -> DB : Update User Role
+    DB --> Model : Success
+    Controller --> View : Redirect ke Dashboard Penjual
+else Data Tidak Valid
+    Controller --> View : Redirect back dengan Pesan Error
+    View --> Penjual : Tampilkan Pesan Error
+end
+
+Penjual -> View : Pilih Pengaturan Toko, Ubah Info, Simpan
+View -> Route : PUT /seller/store
+Route -> Controller : update(request)
+Controller -> Model : update()
+Model -> DB : Update Store
+DB --> Model : Success
+Controller --> View : Redirect dengan Pesan Berhasil
+@enduml

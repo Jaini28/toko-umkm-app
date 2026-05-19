@@ -1,0 +1,71 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Pembeli" as Buyer
+actor "Penjual (UMKM)" as Seller
+actor "Admin Platform" as Admin
+
+rectangle "Sistem E-Commerce TokoKita" {
+    usecase "Login & Autentikasi" as UC_Login
+    
+    package "Modul Pembeli" {
+        usecase "Mencari & Melihat Produk" as UC_Search
+        usecase "Mengelola Keranjang Belanja" as UC_Cart
+        usecase "Checkout & Pilih Kurir" as UC_Checkout
+        usecase "Bayar via Payment Gateway" as UC_Pay
+        usecase "Lacak Status Pesanan" as UC_Track
+        usecase "Konfirmasi Terima Barang" as UC_Receipt
+    }
+
+    package "Modul Penjual (Manajemen & Order)" {
+        usecase "Mendaftar & Kelola Toko" as UC_Store
+        usecase "Manajemen Produk" as UC_Product
+        usecase "Proses Pesanan" as UC_Process
+        usecase "Update Status & Input Resi" as UC_Resi
+        usecase "Pantau Mutasi Stok (Ledger)" as UC_Ledger
+        usecase "Pantau Peringatan Stok Kritis" as UC_Alert
+        usecase "Akses & Unduh 10 Laporan Penjual" as UC_RepSeller
+    }
+
+    package "Modul Admin Platform" {
+        usecase "Kelola Master Kategori" as UC_Category
+        usecase "Pantau Transaksi Keseluruhan" as UC_Monitor
+        usecase "Akses & Unduh 5 Laporan Admin" as UC_RepAdmin
+    }
+}
+
+' Relasi Pembeli
+Buyer --> UC_Search
+Buyer --> UC_Cart
+Buyer --> UC_Checkout
+Buyer --> UC_Pay
+Buyer --> UC_Track
+Buyer --> UC_Receipt
+
+' Relasi Penjual
+Seller --> UC_Store
+Seller --> UC_Product
+Seller --> UC_Process
+Seller --> UC_Resi
+Seller --> UC_Ledger
+Seller --> UC_Alert
+Seller --> UC_RepSeller
+
+' Relasi Admin
+Admin --> UC_Category
+Admin --> UC_Monitor
+Admin --> UC_RepAdmin
+
+' Dependensi (Include / Extend)
+UC_Checkout .> UC_Login : <<include>>
+UC_Store .> UC_Login : <<include>>
+UC_Category .> UC_Login : <<include>>
+UC_Process .> UC_Login : <<include>>
+UC_Ledger .> UC_Login : <<include>>
+UC_RepAdmin .> UC_Login : <<include>>
+
+UC_Pay .> UC_Checkout : <<extend>>
+UC_Resi .> UC_Process : <<extend>>
+
+@enduml

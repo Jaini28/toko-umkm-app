@@ -1,0 +1,26 @@
+@startuml
+|Penjual|
+start
+:Buka Halaman Pendaftaran Toko;
+:Isi Form Data Toko (Nama, Alamat, dll);
+:Submit Pendaftaran;
+|Sistem|
+:Validasi Data;
+if (Data Valid?) then (Ya)
+  :Simpan Data Toko;
+  :Update Role Pengguna menjadi Penjual;
+  :Arahkan ke Dashboard Penjual;
+else (Tidak)
+  :Tampilkan Pesan Error;
+  |Penjual|
+  :Perbaiki Data;
+  stop
+endif
+|Penjual|
+:Pilih Menu Pengaturan Toko;
+:Ubah Informasi Toko;
+:Simpan Perubahan;
+|Sistem|
+:Update Data Toko;
+stop
+@enduml

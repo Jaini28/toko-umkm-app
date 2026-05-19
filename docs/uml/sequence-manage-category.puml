@@ -1,0 +1,52 @@
+@startuml
+actor Admin
+participant View as "Halaman Manajemen Kategori"
+participant Route as "Web Route"
+participant Controller as "CategoryController"
+participant Model as "Category/Product"
+database DB
+
+Admin -> View : Buka Menu Manajemen Kategori
+View -> Route : GET /admin/categories
+Route -> Controller : index()
+Controller -> Model : getAll()
+Model -> DB : Query
+DB --> Model : Data
+Model --> Controller : Data
+Controller --> View : Render
+View --> Admin : Tampilkan Daftar Kategori
+
+alt Tambah Kategori
+    Admin -> View : Input Nama & Icon, Simpan
+    View -> Route : POST /admin/categories
+    Route -> Controller : store(request)
+    Controller -> Model : create()
+    Model -> DB : Insert
+    DB --> Model : Success
+    Controller --> View : Redirect dengan Pesan Berhasil
+else Edit Kategori
+    Admin -> View : Ubah Nama/Icon, Simpan
+    View -> Route : PUT /admin/categories/{id}
+    Route -> Controller : update(request)
+    Controller -> Model : update()
+    Model -> DB : Update
+    DB --> Model : Success
+    Controller --> View : Redirect dengan Pesan Berhasil
+else Hapus Kategori
+    Admin -> View : Pilih Kategori, Hapus
+    View -> Route : DELETE /admin/categories/{id}
+    Route -> Controller : destroy(id)
+    Controller -> Model : checkRelations(Product)
+    Model -> DB : Query Products by Category
+    DB --> Model : Count Products
+    Model --> Controller : Count
+    alt Ada Produk Terkait?
+        Controller --> View : Redirect dengan Error (Tolak Penghapusan)
+    else Tidak Ada Produk Terkait
+        Controller -> Model : delete()
+        Model -> DB : Delete
+        DB --> Model : Success
+        Controller --> View : Redirect dengan Pesan Berhasil
+    end
+end
+@enduml

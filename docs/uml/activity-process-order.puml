@@ -1,0 +1,15 @@
+@startuml
+|Penjual|
+start
+:Buka Menu "Pesanan Baru";
+:Lihat Daftar Pesanan (Status: Dibayar);
+:Pilih Pesanan;
+:Klik "Proses Pesanan";
+|Sistem|
+:Update Status Pesanan (Diproses);
+:Kurangi Stok Tersedia (Secara Logika);
+:Beri Notifikasi ke Pembeli;
+|Penjual|
+:Siapkan Barang (Packing);
+stop
+@enduml

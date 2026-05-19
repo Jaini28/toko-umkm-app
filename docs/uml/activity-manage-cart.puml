@@ -1,0 +1,28 @@
+@startuml
+|Pembeli|
+start
+:Buka Halaman Detail Produk;
+:Tentukan Kuantitas;
+:Klik "Tambah ke Keranjang";
+|Sistem|
+:Cek Ketersediaan Stok;
+if (Stok Cukup?) then (Ya)
+  :Tambahkan Item ke Keranjang;
+  :Tampilkan Notifikasi Berhasil;
+else (Tidak)
+  :Tampilkan Pesan Error (Stok Tidak Cukup);
+endif
+|Pembeli|
+:Buka Halaman Keranjang;
+|Sistem|
+:Tampilkan Isi Keranjang;
+|Pembeli|
+if (Ubah Kuantitas/Hapus?) then (Ya)
+  :Update Kuantitas atau Hapus Item;
+  |Sistem|
+  :Perbarui Total Keranjang;
+else (Tidak)
+endif
+|Pembeli|
+stop
+@enduml

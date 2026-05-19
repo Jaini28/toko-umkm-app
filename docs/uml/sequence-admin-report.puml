@@ -1,0 +1,24 @@
+@startuml
+actor Admin
+participant View as "Halaman Laporan Platform"
+participant Route as "Web/API Route"
+participant Controller as "ReportController"
+participant Model as "Transaction/User"
+database DB
+
+Admin -> View : Buka Menu Laporan, Pilih Jenis, Tentukan Filter, Klik Tampilkan/Unduh
+View -> Route : GET /admin/report
+Route -> Controller : generateReport(request)
+Controller -> Model : query(filter)
+Model -> DB : Execute Query
+DB --> Model : Hasil Query
+Model --> Controller : Data Laporan
+alt Aksi = Tampilkan
+    Controller --> View : Render View Dashboard/Tabel dengan Data
+    View --> Admin : Tampilkan Laporan
+else Aksi = Unduh
+    Controller -> Controller : Generate PDF/Excel
+    Controller --> View : Return Download Response
+    View --> Admin : Unduh File
+end
+@enduml

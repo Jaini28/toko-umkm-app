@@ -1,0 +1,25 @@
+@startuml
+actor Penjual
+participant View as "Halaman Laporan Penjualan"
+participant Route as "Web/API Route"
+participant Controller as "SellerReportController"
+participant Model as "Order/Transaction"
+database DB
+
+Penjual -> View : Buka Menu Laporan, Pilih Jenis, Tentukan Filter, Klik Tampilkan/Unduh
+View -> Route : GET /seller/report
+Route -> Controller : generateReport(request)
+Controller -> Model : queryBySeller(seller_id, filter)
+Model -> DB : Execute Query
+DB --> Model : Hasil Query
+Model --> Controller : Data Laporan
+
+alt Aksi = Tampilkan
+    Controller --> View : Render Tabel/Grafik Laporan
+    View --> Penjual : Tampilkan Laporan
+else Aksi = Unduh
+    Controller -> Controller : Generate File PDF / Excel
+    Controller --> View : Return Download Response
+    View --> Penjual : Unduh File
+end
+@enduml

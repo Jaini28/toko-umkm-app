@@ -1,0 +1,27 @@
+@startuml
+|Pengguna|
+start
+:Buka Halaman Login;
+:Masukkan Kredensial (Email & Password);
+:Klik Tombol Login;
+|Sistem|
+:Validasi Kredensial;
+if (Kredensial Valid?) then (Ya)
+  :Cek Role Pengguna;
+  if (Role?) then (Pembeli)
+    :Arahkan ke Beranda Pembeli;
+  else if (Penjual)
+    :Arahkan ke Dashboard Penjual;
+  else (Admin)
+    :Arahkan ke Dashboard Admin;
+  endif
+else (Tidak)
+  |Sistem|
+  :Tampilkan Pesan Error;
+  |Pengguna|
+  :Kembali ke Form Login;
+  stop
+endif
+|Pengguna|
+stop
+@enduml

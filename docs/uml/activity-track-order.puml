@@ -1,0 +1,18 @@
+@startuml
+|Pembeli|
+start
+:Buka Halaman "Pesanan Saya";
+:Pilih Pesanan yang Sedang Dikirim;
+:Klik "Lacak";
+|Sistem|
+:Ambil Data Resi & Kurir;
+:Request Status ke API Kurir;
+|Sistem|
+if (Data Ditemukan?) then (Ya)
+  :Tampilkan Riwayat Perjalanan Paket;
+else (Tidak)
+  :Tampilkan Pesan "Data tidak ditemukan / belum update";
+endif
+|Pembeli|
+stop
+@enduml

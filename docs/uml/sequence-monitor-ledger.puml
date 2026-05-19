@@ -1,0 +1,22 @@
+@startuml
+actor Penjual
+participant View as "Halaman Buku Besar Stok"
+participant Route as "Web Route"
+participant Controller as "LedgerController"
+participant Model as "StockLedger/Product"
+database DB
+
+Penjual -> View : Buka Menu Buku Besar Stok
+View -> Route : GET /seller/ledger
+Route -> Controller : index(request)
+Controller -> Model : getStockTransactions(filter)
+Model -> DB : Query mutasi stok
+DB --> Model : Data Transaksi
+Model --> Controller : Data Transaksi
+Controller -> Model : getCurrentStockBalance()
+Model -> DB : Query Saldo
+DB --> Model : Saldo Stok
+Model --> Controller : Saldo Stok
+Controller --> View : Render Tabel Mutasi & Saldo
+View --> Penjual : Tampilkan Rincian Pergerakan Stok
+@enduml

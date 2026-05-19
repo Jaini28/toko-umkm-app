@@ -1,0 +1,46 @@
+@startuml
+actor Penjual
+participant View as "Halaman Manajemen Produk"
+participant Route as "Web Route"
+participant Controller as "ProductController"
+participant Model as "Product"
+database DB
+
+Penjual -> View : Buka Menu Produk Saya
+View -> Route : GET /seller/products
+Route -> Controller : index()
+Controller -> Model : getSellerProducts()
+Model -> DB : Query
+DB --> Model : Data
+Model --> Controller : Data
+Controller --> View : Render
+View --> Penjual : Tampilkan Daftar Produk
+
+alt Tambah Produk
+    Penjual -> View : Isi Form, Simpan
+    View -> Route : POST /seller/products
+    Route -> Controller : store(request)
+    Controller -> Controller : Validasi Input
+    Controller -> Model : create()
+    Model -> DB : Insert
+    DB --> Model : Success
+    Controller --> View : Redirect dengan Pesan Berhasil
+else Edit Produk
+    Penjual -> View : Ubah Detail, Simpan
+    View -> Route : PUT /seller/products/{id}
+    Route -> Controller : update(request)
+    Controller -> Controller : Validasi Input
+    Controller -> Model : update()
+    Model -> DB : Update
+    DB --> Model : Success
+    Controller --> View : Redirect dengan Pesan Berhasil
+else Hapus Produk
+    Penjual -> View : Klik Hapus
+    View -> Route : DELETE /seller/products/{id}
+    Route -> Controller : destroy(id)
+    Controller -> Model : delete() (Soft Delete)
+    Model -> DB : Update deleted_at
+    DB --> Model : Success
+    Controller --> View : Redirect dengan Pesan Berhasil
+end
+@enduml

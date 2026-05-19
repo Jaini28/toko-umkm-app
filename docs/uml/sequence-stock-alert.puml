@@ -1,0 +1,34 @@
+@startuml
+participant Cron as "Cron Job / Scheduler"
+participant Route as "Console Command"
+participant Controller as "StockAlertCommand"
+participant Model as "Product/Notification"
+database DB
+actor Penjual
+participant View as "Dashboard Toko"
+
+Cron -> Route : php artisan stock:check
+Route -> Controller : handle()
+Controller -> Model : checkCriticalStock()
+Model -> DB : Query (Stok <= Ambang Batas)
+DB --> Model : Daftar Produk Kritis
+Model --> Controller : Daftar Produk Kritis
+
+alt Ada Stok Kritis?
+    Controller -> Model : createNotification()
+    Model -> DB : Insert Notification
+    DB --> Model : Success
+    Controller -> Controller : Kirim Email/Push Notif (Opsional)
+end
+
+Penjual -> View : Buka Dashboard Toko
+View -> Route : GET /seller/dashboard
+Route -> DashboardController : index()
+DashboardController -> Model : getUnreadNotifications()
+Model -> DB : Query
+DB --> Model : Data Notifikasi
+Model --> DashboardController : Data Notifikasi
+DashboardController --> View : Render Dashboard dengan Banner Alert
+View --> Penjual : Tampilkan Banner/List Peringatan Stok
+Penjual -> Route : GET /seller/products (Restock)
+@enduml

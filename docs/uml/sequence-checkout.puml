@@ -1,0 +1,37 @@
+@startuml
+actor Pembeli
+participant View as "Halaman Keranjang & Checkout"
+participant Route as "Web Route"
+participant Controller as "CheckoutController"
+participant Model as "Cart/Address/Order"
+database DB
+
+Pembeli -> View : Buka Keranjang, Klik Checkout
+View -> Route : GET /checkout
+Route -> Controller : index()
+Controller -> Controller : Validasi Sesi Login
+alt Sudah Login?
+    Controller -> Model : get Cart & Address
+    Model -> DB : Query
+    DB --> Model : Data
+    Model --> Controller : Data
+    Controller --> View : Tampilkan Halaman Checkout
+else Belum Login
+    Controller --> View : Redirect ke Login
+end
+
+Pembeli -> View : Pilih Alamat, Kurir, Layanan
+View -> Route : POST /checkout/calculate
+Route -> Controller : calculateShipping()
+Controller -> Controller : Hitung Ongkos Kirim & Total Tagihan
+Controller --> View : Update Ringkasan Checkout
+
+Pembeli -> View : Klik Buat Pesanan
+View -> Route : POST /checkout/process
+Route -> Controller : processCheckout()
+Controller -> Model : createOrder(status: Menunggu Pembayaran)
+Model -> DB : Insert Order
+DB --> Model : Success
+Model --> Controller : Order Data
+Controller --> View : Redirect ke Halaman Pembayaran
+@enduml

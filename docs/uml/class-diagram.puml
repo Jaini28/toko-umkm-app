@@ -1,0 +1,152 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam monochrome true
+hide circle
+
+package "Models (Domain Entities)" {
+
+    class User {
+        - id: BigInteger
+        - name: String
+        - email: String
+        - password: String
+        - role: Enum(Pembeli, Penjual, Admin)
+        + login(credentials): Boolean
+        + updateRole(role: String): void
+    }
+
+    class Store {
+        - id: BigInteger
+        - user_id: BigInteger
+        - name: String
+        - description: Text
+        - address: Text
+        - status: String
+        + createStore(data): Store
+        + update(data): Boolean
+        + getDetails(): Store
+    }
+
+    class Category {
+        - id: BigInteger
+        - name: String
+        - icon: String
+        + getAll(): List<Category>
+        + create(data): Category
+        + update(data): Boolean
+        + delete(): Boolean
+        + checkRelations(): Integer
+    }
+
+    class Product {
+        - id: BigInteger
+        - store_id: BigInteger
+        - category_id: BigInteger
+        - name: String
+        - description: Text
+        - price: Decimal
+        - stock: Integer
+        - weight: Integer
+        - image: String
+        + getSellerProducts(store_id): List<Product>
+        + create(data): Product
+        + update(data): Boolean
+        + delete(): Boolean
+        + search(query): List<Product>
+        + checkStock(qty): Boolean
+        + reduceStockLogically(qty): Boolean
+    }
+
+    class Address {
+        - id: BigInteger
+        - user_id: BigInteger
+        - detail: Text
+        - city: String
+        - province: String
+        - postal_code: String
+    }
+
+    class Cart {
+        - id: BigInteger
+        - user_id: BigInteger
+        + getCartItems(): List<CartItem>
+    }
+
+    class CartItem {
+        - id: BigInteger
+        - cart_id: BigInteger
+        - product_id: BigInteger
+        - quantity: Integer
+        + add(qty): void
+        + update(qty): void
+        + remove(): void
+    }
+
+    class Order {
+        - id: BigInteger
+        - user_id: BigInteger
+        - store_id: BigInteger
+        - status: Enum(Menunggu Pembayaran, Diproses, Dikirim, Selesai, Dibatalkan)
+        - total_price: Decimal
+        - shipping_cost: Decimal
+        - resi_number: String
+        + createOrder(data): Order
+        + calculateShipping(): Decimal
+        + updateStatus(status): Boolean
+        + getNewOrders(store_id): List<Order>
+    }
+
+    class OrderItem {
+        - id: BigInteger
+        - order_id: BigInteger
+        - product_id: BigInteger
+        - quantity: Integer
+        - price: Decimal
+    }
+
+    class Payment {
+        - id: BigInteger
+        - order_id: BigInteger
+        - method: String
+        - amount: Decimal
+        - status: String
+        - payment_token: String
+        + processPayment(): String
+        + updateStatus(status): Boolean
+    }
+
+    class StockLedger {
+        - id: BigInteger
+        - product_id: BigInteger
+        - type: Enum(In, Out)
+        - quantity: Integer
+        - balance: Integer
+        - date: DateTime
+        - description: String
+        + getStockTransactions(filter): List<StockLedger>
+        + getCurrentStockBalance(): Integer
+    }
+}
+
+' Relasi
+User "1" -- "1" Store : owns >
+User "1" -- "*" Address : has >
+User "1" -- "1" Cart : has >
+User "1" -- "*" Order : places (as Pembeli) >
+
+Store "1" -- "*" Product : sells >
+Store "1" -- "*" Order : receives (as Penjual) >
+
+Category "1" -- "*" Product : categorizes >
+
+Cart "1" *-- "*" CartItem : contains >
+CartItem "*" -- "1" Product : refers to >
+
+Order "1" *-- "*" OrderItem : consists of >
+OrderItem "*" -- "1" Product : refers to >
+
+Order "1" -- "1" Payment : has >
+
+Product "1" -- "*" StockLedger : tracks >
+
+@enduml

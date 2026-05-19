@@ -1,0 +1,19 @@
+@startuml
+|Sistem|
+start
+:Cron Job / Event Pengurangan Stok Berjalan;
+:Cek Saldo Stok Produk;
+if (Stok <= Ambang Batas Kritis?) then (Ya)
+  :Buat Data Peringatan Stok Kritis;
+  :Kirim Notifikasi ke Penjual;
+else (Tidak)
+endif
+|Penjual|
+:Buka Dashboard Toko;
+|Sistem|
+:Tampilkan Banner/List Peringatan Stok Kritis;
+|Penjual|
+:Melihat Daftar Produk Menipis;
+:Melakukan Restock Produk (Masuk ke Manajemen Produk);
+stop
+@enduml

@@ -1,0 +1,18 @@
+@startuml
+|Admin|
+start
+:Buka Menu "Laporan Platform";
+:Pilih Jenis Laporan (dari 5 jenis laporan);
+:Tentukan Filter (Tanggal, Region, dll);
+:Klik "Tampilkan" atau "Unduh";
+|Sistem|
+:Query Data Agregat Platform;
+if (Aksi?) then (Tampilkan)
+  :Render Dashboard/Tabel;
+else (Unduh)
+  :Generate PDF/Excel;
+  :Kirim File ke Browser;
+endif
+|Admin|
+stop
+@enduml

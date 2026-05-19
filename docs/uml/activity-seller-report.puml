@@ -1,0 +1,18 @@
+@startuml
+|Penjual|
+start
+:Buka Menu "Laporan Penjualan";
+:Pilih Jenis Laporan (dari 10 jenis laporan);
+:Tentukan Filter Parameter (Tanggal, Status, dll);
+:Klik "Tampilkan" / "Unduh (PDF/Excel)";
+|Sistem|
+:Query Data Laporan Sesuai Filter;
+if (Pilih Aksi?) then (Tampilkan)
+  :Render Tabel/Grafik Laporan;
+else (Unduh)
+  :Generate File PDF / Excel;
+  :Mulai Proses Unduhan;
+endif
+|Penjual|
+stop
+@enduml

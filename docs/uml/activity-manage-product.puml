@@ -1,0 +1,27 @@
+@startuml
+|Penjual|
+start
+:Buka Menu "Produk Saya";
+if (Pilih Aksi?) then (Tambah Produk)
+  :Isi Form Tambah Produk (Nama, Kategori, Harga, Stok, Foto);
+  :Klik "Simpan";
+  |Sistem|
+  :Validasi & Simpan Produk Baru;
+else if (Edit Produk)
+  :Pilih Produk;
+  :Ubah Detail Produk;
+  :Klik "Simpan";
+  |Sistem|
+  :Validasi & Update Data Produk;
+else if (Hapus Produk)
+  :Pilih Produk;
+  :Klik "Hapus";
+  |Sistem|
+  :Konfirmasi Penghapusan;
+  :Soft Delete Produk;
+endif
+|Sistem|
+:Tampilkan Pesan Berhasil;
+|Penjual|
+stop
+@enduml

@@ -1,0 +1,48 @@
+@startuml
+actor Pembeli
+participant View as "Halaman Detail Produk / Keranjang"
+participant Route as "Web Route"
+participant Controller as "CartController"
+participant Model as "Product/Cart"
+database DB
+
+Pembeli -> View : Buka Detail Produk, Pilih Qty, Klik Tambah ke Keranjang
+View -> Route : POST /cart/add
+Route -> Controller : addToCart(request)
+Controller -> Model : checkStock(product_id, qty)
+Model -> DB : Query Stock
+DB --> Model : Stock Data
+Model --> Controller : Stock Data
+alt Stok Cukup?
+    Controller -> Model : insertCartItem()
+    Model -> DB : Insert/Update Cart
+    DB --> Model : Success
+    Controller --> View : Response Success
+    View --> Pembeli : Tampilkan Notifikasi Berhasil
+else Stok Tidak Cukup
+    Controller --> View : Response Error
+    View --> Pembeli : Tampilkan Pesan Error
+end
+
+Pembeli -> View : Buka Halaman Keranjang
+View -> Route : GET /cart
+Route -> Controller : index()
+Controller -> Model : getCartItems()
+Model -> DB : Query
+DB --> Model : Data Cart
+Model --> Controller : Data Cart
+Controller --> View : Render Keranjang
+View --> Pembeli : Tampilkan Isi Keranjang
+
+alt Ubah Kuantitas / Hapus Item
+    Pembeli -> View : Update Qty / Hapus
+    View -> Route : POST /cart/update OR DELETE /cart/{id}
+    Route -> Controller : updateCart() / deleteItem()
+    Controller -> Model : update() / delete()
+    Model -> DB : Execute
+    DB --> Model : Success
+    Controller -> Controller : Hitung Ulang Total
+    Controller --> View : Response Total Baru
+    View --> Pembeli : Tampilkan Total Keranjang Baru
+end
+@enduml

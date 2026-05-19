@@ -1,0 +1,30 @@
+@startuml
+actor Pengguna
+participant View as "Halaman Login"
+participant Route as "Web Route"
+participant Controller as "AuthController"
+participant Model as "User"
+database DB
+
+Pengguna -> View : Buka Halaman Login, Masukkan Kredensial, Klik Login
+View -> Route : POST /login
+Route -> Controller : login(request)
+Controller -> Model : where('email', req->email)->first()
+Model -> DB : Query user
+DB --> Model : Data user
+Model --> Controller : Data user
+Controller -> Controller : Validasi Password
+alt Kredensial Valid?
+    Controller -> Controller : Cek Role Pengguna
+    alt Role = Pembeli
+        Controller --> View : Redirect ke Beranda Pembeli
+    else Role = Penjual
+        Controller --> View : Redirect ke Dashboard Penjual
+    else Role = Admin
+        Controller --> View : Redirect ke Dashboard Admin
+    end
+else Kredensial Tidak Valid
+    Controller --> View : Redirect back dengan Pesan Error
+    View --> Pengguna : Tampilkan Pesan Error
+end
+@enduml

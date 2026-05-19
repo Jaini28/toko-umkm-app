@@ -1,0 +1,30 @@
+@startuml
+actor Penjual
+participant View as "Halaman Pesanan Baru"
+participant Route as "Web Route"
+participant Controller as "OrderController"
+participant Model as "Order/Product"
+database DB
+
+Penjual -> View : Buka Menu Pesanan Baru
+View -> Route : GET /seller/orders/new
+Route -> Controller : newOrders()
+Controller -> Model : getNewOrders()
+Model -> DB : Query (Status: Dibayar)
+DB --> Model : Data Pesanan
+Model --> Controller : Data Pesanan
+Controller --> View : Render Daftar Pesanan
+
+Penjual -> View : Pilih Pesanan, Klik Proses Pesanan
+View -> Route : POST /seller/orders/{id}/process
+Route -> Controller : processOrder(id)
+Controller -> Model : updateStatus(Diproses)
+Model -> DB : Update Order
+DB --> Model : Success
+Controller -> Model : reduceStockLogically()
+Model -> DB : Update Reserved Stock
+DB --> Model : Success
+Controller -> Controller : Beri Notifikasi ke Pembeli
+Controller --> View : Redirect dengan Pesan Berhasil
+View --> Penjual : Tampilkan Instruksi Siapkan Barang (Packing)
+@enduml

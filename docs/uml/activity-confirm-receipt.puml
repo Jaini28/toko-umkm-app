@@ -1,0 +1,17 @@
+@startuml
+|Pembeli|
+start
+:Buka Halaman "Pesanan Saya";
+:Pilih Pesanan (Status: Dikirim);
+:Klik "Pesanan Diterima";
+|Sistem|
+:Tampilkan Konfirmasi;
+|Pembeli|
+:Setujui Konfirmasi;
+|Sistem|
+:Update Status Pesanan (Selesai);
+:Pindahkan Saldo ke Penjual;
+:Minta Pembeli Memberikan Ulasan;
+|Pembeli|
+stop
+@enduml

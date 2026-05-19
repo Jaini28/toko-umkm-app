@@ -1,0 +1,15 @@
+@startuml
+|Penjual|
+start
+:Buka Menu "Pesanan Diproses";
+:Pilih Pesanan;
+:Klik "Input Resi" / "Kirim";
+:Masukkan Nomor Resi Valid;
+:Simpan Resi;
+|Sistem|
+:Validasi Format Resi (Opsional);
+:Simpan Nomor Resi;
+:Update Status Pesanan (Dikirim);
+:Kirim Notifikasi ke Pembeli;
+stop
+@enduml

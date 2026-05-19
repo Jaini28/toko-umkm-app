@@ -1,0 +1,32 @@
+@startuml
+actor Pembeli
+participant View as "Halaman Pencarian"
+participant Route as "Web Route"
+participant Controller as "ProductController"
+participant Model as "Product/Category"
+database DB
+
+Pembeli -> View : Masukkan Kata Kunci, Filter, Klik Cari
+View -> Route : GET /products/search
+Route -> Controller : search(request)
+Controller -> Model : searchProducts(keyword, filter)
+Model -> DB : Query (WHERE LIKE, AND)
+DB --> Model : Hasil Pencarian
+Model --> Controller : Hasil Pencarian
+
+alt Produk Ditemukan?
+    Controller --> View : Render Daftar Produk
+    View --> Pembeli : Tampilkan Daftar Produk
+    Pembeli -> View : Pilih & Klik Produk
+    View -> Route : GET /products/{slug}
+    Route -> Controller : show(slug)
+    Controller -> Model : getProductDetails(slug)
+    Model -> DB : Query
+    DB --> Model : Data
+    Model --> Controller : Data
+    Controller --> View : Render Detail Produk
+else Tidak Ditemukan
+    Controller --> View : Render Halaman Kosong dengan Pesan
+    View --> Pembeli : Tampilkan Pesan "Produk tidak ditemukan"
+end
+@enduml

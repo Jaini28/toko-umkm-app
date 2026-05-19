@@ -1,0 +1,31 @@
+@startuml
+|Admin|
+start
+:Buka Menu "Manajemen Kategori";
+if (Pilih Aksi?) then (Tambah Kategori)
+  :Input Nama & Icon Kategori;
+  :Simpan;
+  |Sistem|
+  :Simpan Data Kategori Baru;
+else if (Edit Kategori)
+  :Pilih Kategori;
+  :Ubah Nama/Icon;
+  :Simpan;
+  |Sistem|
+  :Update Data Kategori;
+else if (Hapus Kategori)
+  :Pilih Kategori;
+  :Hapus;
+  |Sistem|
+  :Cek Relasi dengan Produk;
+  if (Ada Produk Terkait?) then (Ya)
+    :Tolak Penghapusan (Error);
+  else (Tidak)
+    :Hapus Kategori;
+  endif
+endif
+|Sistem|
+:Tampilkan Pesan Berhasil/Gagal;
+|Admin|
+stop
+@enduml

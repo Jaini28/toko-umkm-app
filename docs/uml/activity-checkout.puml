@@ -1,0 +1,28 @@
+@startuml
+|Pembeli|
+start
+:Buka Halaman Keranjang;
+:Klik "Checkout";
+|Sistem|
+:Validasi Sesi Login (include Login);
+if (Sudah Login?) then (Ya)
+  :Ambil Data Alamat & Keranjang;
+  :Tampilkan Halaman Checkout;
+else (Tidak)
+  :Arahkan ke Login;
+  stop
+endif
+|Pembeli|
+:Pilih/Ubah Alamat Pengiriman;
+:Pilih Kurir & Layanan Pengiriman;
+|Sistem|
+:Hitung Ongkos Kirim;
+:Hitung Total Tagihan;
+:Tampilkan Ringkasan Checkout;
+|Pembeli|
+:Klik "Buat Pesanan";
+|Sistem|
+:Simpan Data Pesanan (Status: Menunggu Pembayaran);
+:Arahkan ke Halaman Pembayaran (extend Payment);
+stop
+@enduml
